@@ -37,6 +37,21 @@ Swap rules (backend-enforced):
 - The sources are **mutually exclusive**; exactly one must be provided (else 400).
 - A video the user already made with Riffkit can't be named as a source by its id. To swap it, the user downloads it and uploads the file as the source, like any other upload.
 
+### A riffsheet as the hint
+
+riffsheet (`https://github.com/riffkit/riffsheet`) is a free, open-source tool (MIT), made by Riffkit but separate from the service. A coding agent runs it on the user's own machine (Python and ffmpeg, no account) to break a short video down shot by shot. It writes `riffsheet.json` and `riffsheet.md`: measured cut times, every spoken line with its times, on-screen text with its times, and what the agent confirmed on close views. It does not judge what a sound is (music, tone of voice), is made for clips up to about a minute, and takes about 5 to 11 minutes of your work per video: say so when you offer it.
+
+When the user has a riffsheet for the video they send as the source, pass what it established as `user_hint` (up to 5,000 characters). A note of the user's own goes first, in their words; keep what you add under 3,500 characters. Write plain sentences, one observation per line, each with its time, in this order, and stop when you run out of things the riffsheet actually established:
+
+1. **Cuts.** Every cut with its time, jump cuts included. Where the riffsheet's own description says a listed change is something else (a zoom, a slide, a graphic moving), or records a picture change it could not settle, give it as a time worth a look, not as a cut.
+2. **Spoken lines.** Every line with its start time, end time and exact words. All of them or none: a partial list makes the analysis place the others wrongly. A line's words and times are measured, so a line still goes in when the riffsheet is unsure only about who says it or how: leave out the unsure part, not the line. Never give a section's or a beat's time range in place of line times.
+3. **On-screen text.** The exact words, and when they appear and leave.
+4. **Actions and gestures** with their times; then where things are, and small objects. Only what the riffsheet tied to a close view or a frame sequence; something it only describes in passing stays out. A colour only where the riffsheet measured it.
+
+Leave out: why the video works, the formula, beat names and beat time ranges, anything the riffsheet marks inferred or uncertain (except as in point 2), anything about sound, and anything about a person's face, hair or build. State observations; don't address instructions to the analysis.
+
+If the user tells you what the hint should say, write that: the list above is the default for when they haven't.
+
 ### Character, product, placement, language (steps 2 and 3)
 
 Each can be left alone on its default; the agent may suggest where helpful but **never blocks**. (In swap mode language / visibility / ratios don't apply, and at least one change must be named: see Mode.)
@@ -75,7 +90,7 @@ When `product_id` is empty this field is ignored and the backend derives `no_pro
 
 **content_anchor (optional creative direction) + user_hint (optional hook hint)**
 - `content_anchor` is the agent's highest-value contribution: it may proactively draft one for the user to review (see `## content_anchor drafting framework`). If the user doesn't want one, leave it empty — the video still generates.
-- `user_hint` feeds only a **new source's** analysis ("this popped off on the twist at 0:03"); it's ignored when a `formula_id` is chosen, so don't send it then.
+- `user_hint` feeds only a **new source's** analysis (a time only where it was measured, never a guessed one or a section's time range; from a riffsheet: "A riffsheet as the hint"); it's ignored when a `formula_id` is chosen, so don't send it then.
 
 ### Price and plan (steps 5 and 6)
 

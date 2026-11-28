@@ -1,7 +1,7 @@
 ---
 name: riffkit
-version: "1.10.12"
-updated_at: "2026-11-27"
+version: "1.11.0"
+updated_at: "2026-11-28"
 source_url: "https://riffkit.ai/SKILL.md"
 homepage: "https://riffkit.ai"
 description: "Change the outfit, person, place or product in a short video and keep every shot, or turn a winning short video into your own: give one source (a video of your own, a TikTok link, or an analyzed template) or just an idea, and the backend makes the AI video (post-ready short-form or UGC-style ad creative), with optional digital character, product placement, and language.
@@ -53,6 +53,7 @@ Take the mode without asking only when the user says Adapt or Swap, or states th
 - Or a TikTok link to one specific video (a profile, shop or live link is refused). Call `riffkit quote_remake` with it as soon as the mode is known: that reads its length and refuses a link that can't be used.
 - Or a video of the user's own (a file, a recording, a video from another site): `riffkit create_upload_link` makes a page where they add it. Give them its `url` as returned (anyone who holds it can add a video, for up to 90 minutes) and ask them to say when it is in; where the host shows apps, an upload box under the call takes it too and says it is in, for the user. Then `riffkit get_upload`; once it is `ready`, its `upload_id` is the source.
 - With the file on this machine, skip the link: `riffkit remake_video --video ./clip.mp4`, priced with `riffkit quote_remake --upload_seconds` = the file's length in seconds (without the CLI, send it as `video` on `POST /api/riffs`: references/api.md).
+- If riffsheet is installed, or the user wants to understand the video before making anything, you may offer a local shot-by-shot breakdown of the file first; the user decides, and nothing needs it. Then pass it as `user_hint` (references/details.md, "A riffsheet as the hint").
 - With a new link or video, `user_hint` may say what made the original work: it guides the analysis and is not the creative direction.
 - A source longer than `max_render_duration` in `riffkit get_options` is refused, never trimmed, and a Swap is exactly as long as its source.
 
