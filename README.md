@@ -143,6 +143,7 @@ People who want to change the outfit, background, person or product in their own
 - ChatGPT plugin — https://chatgpt.com/plugins/plugin_asdk_app_6ac1d83b7c0081918475085dec6634c5
 - Chat-assistant setup (Claude, ChatGPT and more) — https://riffkit.ai/mcp#set-up
 - ClawHub listing — https://clawhub.ai/riffkit/skills/riffkit
+- riffsheet — free, open-source skill that breaks down a short video shot by shot on your own machine: https://github.com/riffkit/riffsheet
 
 ---
 
