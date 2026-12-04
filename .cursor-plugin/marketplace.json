@@ -1,0 +1,17 @@
+{
+  "name": "riffkit",
+  "owner": {
+    "name": "Riffkit",
+    "email": "team@riffkit.ai"
+  },
+  "metadata": {
+    "description": "The official Riffkit plugin for Cursor and the Grok Build desktop app."
+  },
+  "plugins": [
+    {
+      "name": "riffkit",
+      "source": "plugins/cursor",
+      "description": "Change the outfit, person, place or product in your video and keep every shot, or turn a winning short video into your own, using your Riffkit account."
+    }
+  ]
+}

@@ -47,6 +47,10 @@ jobs:
           rm -rf "$P" && mkdir -p "$P"
           cp SKILL.md HEARTBEAT.md "$P"/
           cp -R references "$P"/references
+          # .cursor-plugin/ and plugins/cursor/ (the Cursor / Grok Build desktop
+          # plugin: only the hosted connector) are kept by hand. Its marketplace
+          # listing is pinned to a reviewed commit, so this sync must never
+          # delete or rewrite them.
       - name: Refresh plugin listing
         # plugin.json and marketplace.json sit outside the folders the step
         # above deletes. Their description is the served SKILL.md's own

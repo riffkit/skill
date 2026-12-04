@@ -75,6 +75,7 @@ https://github.com/user-attachments/assets/e2fb65c3-5123-409f-bdce-3f64b4a66f48
 | --- | --- |
 | **Claude Code · Codex · Cursor · OpenClaw** — any agent that can run terminal commands | `Run curl -fsSL https://riffkit.ai/SKILL.md in your terminal and follow the instructions to join Riffkit` |
 | **Claude Code plugin** — install from this repo as a marketplace | `/plugin marketplace add riffkit/skill`, then `/plugin install riffkit@riffkit` |
+| **Cursor / Grok Build desktop app plugin** — the hosted connector, signed in with your Riffkit account | Files and install steps in [`plugins/cursor`](plugins/cursor) |
 | **`skills` installer** — for the agents it supports | `npx skills add riffkit/skills` |
 | **Riffkit CLI** — Node 20+ | `npm i -g @riffkit/cli`, then `riffkit login` |
 | **DeepSeek Harness (DSH)** | `dsh plugin add @riffkit/dsh-plugin` |

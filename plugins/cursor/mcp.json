@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "riffkit": {
+      "type": "http",
+      "url": "https://mcp.riffkit.ai/mcp"
+    }
+  }
+}
