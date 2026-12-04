@@ -39,16 +39,16 @@ Swap rules (backend-enforced):
 
 ### A riffsheet as the hint
 
-riffsheet (`https://github.com/riffkit/riffsheet`) is a free, open-source tool (MIT), made by Riffkit but separate from the service. A coding agent runs it on the user's own machine (Python and ffmpeg, no account) to break a short video down shot by shot. It writes `riffsheet.json` and `riffsheet.md`: measured cut times, every spoken line with its times, on-screen text with its times, and what the agent confirmed on close views. It does not judge what a sound is (music, tone of voice), is made for clips up to about a minute, and takes about 5 to 11 minutes of your work per video: say so when you offer it.
+riffsheet (`https://github.com/riffkit/riffsheet`) is a free, open-source tool (MIT), made by Riffkit but separate from the service. A coding agent runs it on the user's own machine (Python and ffmpeg, no account) to break a short video down shot by shot. It writes `riffsheet.json` and `riffsheet.md`: the agent's own account of the video with the tool's measured tables in it: every shot with how it comes in, every spoken line with its times, on-screen text and graphics with their times, and the sound's measurements. What a sound is, the agent infers from the measurements and says it is inferred. It is made for clips up to about a minute and takes about 6 to 14 minutes of your work per video: say so when you offer it.
 
 When the user has a riffsheet for the video they send as the source, pass what it established as `user_hint` (up to 5,000 characters). A note of the user's own goes first, in their words; keep what you add under 3,500 characters. Write plain sentences, one observation per line, each with its time, in this order, and stop when you run out of things the riffsheet actually established:
 
 1. **Cuts.** Every cut with its time, jump cuts included. Where the riffsheet's own description says a listed change is something else (a zoom, a slide, a graphic moving), or records a picture change it could not settle, give it as a time worth a look, not as a cut.
-2. **Spoken lines.** Every line with its start time, end time and exact words. All of them or none: a partial list makes the analysis place the others wrongly. A line's words and times are measured, so a line still goes in when the riffsheet is unsure only about who says it or how: leave out the unsure part, not the line. Never give a section's or a beat's time range in place of line times.
+2. **Spoken lines.** Every line with its start time, end time and exact words. All of them or none: a partial list makes the analysis place the others wrongly. A line's words are the speech recognizer's, with any spelling the agent fixed from a caption. Its times are measured on the voice, read on frames (marked "read"), or the recognizer's (marked `~`, which can be a few tenths of a second off): give measured and read times as they are, and a `~` time with "about" before it. A line still goes in when the account is unsure only about who says it or how: leave out the unsure part, not the line. Never give a section's or a beat's time range in place of line times.
 3. **On-screen text.** The exact words, and when they appear and leave.
-4. **Actions and gestures** with their times; then where things are, and small objects. Only what the riffsheet tied to a close view or a frame sequence; something it only describes in passing stays out. A colour only where the riffsheet measured it.
+4. **Actions and gestures** with their times; then where things are, and small objects. Only what the account says it checked on frames or a close view, naming them; something it only describes in passing stays out. A colour only where the account gives it as measured and does not mark it uncertain, or the captions table gives it as measured.
 
-Leave out: why the video works, the formula, beat names and beat time ranges, anything the riffsheet marks inferred or uncertain (except as in point 2), anything about sound, and anything about a person's face, hair or build. State observations; don't address instructions to the analysis.
+Leave out: why the video works, beat names and beat time ranges, the tests under "What your version has to keep", anything the account calls inferred or uncertain and any table value given as not measured (except as in point 2), anything about sound, and anything about a person's face, hair or build. State observations; don't address instructions to the analysis.
 
 If the user tells you what the hint should say, write that: the list above is the default for when they haven't.
 
@@ -90,7 +90,7 @@ When `product_id` is empty this field is ignored and the backend derives `no_pro
 
 **content_anchor (optional creative direction) + user_hint (optional hook hint)**
 - `content_anchor` is the agent's highest-value contribution: it may proactively draft one for the user to review (see `## content_anchor drafting framework`). If the user doesn't want one, leave it empty — the video still generates.
-- `user_hint` feeds only a **new source's** analysis (a time only where it was measured, never a guessed one or a section's time range; from a riffsheet: "A riffsheet as the hint"); it's ignored when a `formula_id` is chosen, so don't send it then.
+- `user_hint` feeds only a **new source's** analysis (a time only where it was measured or read on frames, or, from a riffsheet, a speech recognizer's time given with "about"; never a guessed one or a section's time range; from a riffsheet: "A riffsheet as the hint"); it's ignored when a `formula_id` is chosen, so don't send it then.
 
 ### Price and plan (steps 5 and 6)
 
