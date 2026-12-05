@@ -81,7 +81,7 @@ Every path below already includes the full prefix — just append it to `${BASE_
 
 The API uses a cookie-based session (`vee_session`). **Never ask for a password in chat.** The agent obtains a session through a **one-click device-authorization flow** — the user just opens a link and clicks Approve, and the session flows back automatically. **No token is ever pasted into chat.** (Same UX as `gh auth login`.)
 
-**With the Riffkit CLI (see Start here), skip the curl steps below:** `riffkit login` runs this same device flow and saves the session to the same file, `~/.riffkit/session`, so a sign-in with either one serves both. Without the CLI, run the start and the polling below in one shell script, keeping `device_code` in a variable: never print it or write it into a command you show.
+**With the Riffkit CLI (see Start here), skip the curl steps below:** `riffkit login` runs this same device flow and saves the session to the same file, `~/.riffkit/session`, so a sign-in with either one serves both. Without the CLI, run the start and the polling below in one shell script, keeping `device_code` in a variable: never print it or write it into a command you show. If your command time limit could end that script before the user approves, also save it privately (`mkdir -p ~/.riffkit && (umask 077 && printf '%s' "$DEVICE_CODE" > ~/.riffkit/device-code)`), stop polling before the limit, and keep polling with the saved code in your next command; delete the file once a poll returns a final status.
 
 1. Check: if you saved a session earlier (see step 3), `GET /api/auth/me` with it → 200 logged in / 401 not.
 2. If not logged in (401), run the device flow:
@@ -97,7 +97,7 @@ The API uses a cookie-based session (`vee_session`). **Never ask for a password 
      - `{"status":"approved","token":"<t>"}` → **done**; use `Cookie: vee_session=<t>` on every later request
      - `{"status":"expired"|"denied"|"invalid"|"consumed"}` (sent with **HTTP 400**: read the JSON body anyway) → stop and start over with a fresh `authorize`
      - HTTP **429** (you polled faster than `interval`) → the body has no `status`; this is not a dead flow: wait `interval` seconds and poll again
-     - stop after `expires_in` (10 min) and tell the user the link expired
+     - stop after `expires_in` (30 min) and tell the user the link expired
 3. **Keep the token for the whole session.** Each shell command runs in a new process, so a token held in a shell variable is gone after that one command, and the next call would need a new sign-in. Right after `approved`, save it to a private file and read it back in every later command:
    ```bash
    mkdir -p ~/.riffkit && (umask 077 && printf '%s' "$TOKEN" > ~/.riffkit/session)
@@ -134,7 +134,7 @@ No auth, and no body required. `client` (optional, `^[a-z0-9][a-z0-9-]{0,63}$`) 
 | `user_code` | string | Short code shown to the user (they confirm it matches the approval page) |
 | `verification_uri` | string | Approval page (bare) |
 | `verification_uri_complete` | string | Approval page with the code pre-filled — **give the user this link** |
-| `expires_in` | int | Seconds until the flow expires (600) |
+| `expires_in` | int | Seconds until the flow expires (1800) |
 | `interval` | int | Seconds to wait between polls (5) |
 
 #### `POST /api/skill/device/token` — poll for the session
