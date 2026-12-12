@@ -1,7 +1,7 @@
 ---
 name: riffkit
-version: "1.11.4"
-updated_at: "2026-12-05"
+version: "1.11.6"
+updated_at: "2026-12-12"
 source_url: "https://riffkit.ai/SKILL.md"
 homepage: "https://riffkit.ai"
 description: "Change the outfit, person, place or product in a short video and keep every shot, or turn a winning short video into your own: give one source (a video of your own, a TikTok link, or an analyzed template) or just an idea, and the backend makes the AI video (post-ready short-form or UGC-style ad creative), with optional digital character, product placement, and language.
@@ -19,7 +19,7 @@ description: "Change the outfit, person, place or product in a short video and k
 5. **Three hard stops.** Adapt or Swap is the user's choice: ask unless their words name it. Spend credits (a command run with `--yes`, or an HTTP call that spends) only after the user approved the plan you restated and its quoted price. Never say a video is ready without the finished task's `asset_id`; hand it over with a link from `riffkit get_video_link`.
 6. **Read this whole file before acting**, and a reference file (index at the end) when a step points to it. If a web-reading tool gave you a summary, read it again in full: `curl -fsSL https://riffkit.ai/SKILL.md` (save it to a file and read the file if your shell shows only a preview).
 
-**Core stance: you riff the formula, not the video.** Give one winning source; the backend analyzes the emotion formula that hijacks attention and migrates it onto your own content. The footage can be completely different as long as the viewer travels the same psychological path. Or keep the footage: a **Swap** re-shoots the source's own shots and changes only who or what is in them.
+**Core stance: you riff the formula, not the video.** Give one winning source; the backend analyzes the emotion formula that hijacks attention and migrates it onto your own content. The footage can be completely different as long as the viewer travels the same psychological path. Or keep the footage: a **Swap** re-shoots the source's own shots and changes only what you name.
 
 ## Skill scope
 
@@ -45,9 +45,9 @@ A conversation follows the Riffkit app's screen, top to bottom. Ask only what th
 
 **0. Which kind of video, then the mode.** A link, a template or a video of the user's means a remake of an existing video (`riffkit remake_video`); only an idea, or a wanted length, means an original video (`riffkit create_video`: see "Create from an idea"); neither: ask. For a remake the mode comes before everything else, because it decides which questions exist:
 - **Adapt** keeps the formula: the original's hook and rhythm, telling the user's own story with new footage.
-- **Swap** keeps the shots: the original's camera, cuts, action, timing, sound, language and frame shape, with only who or what is in them changed.
+- **Swap** keeps the shots and changes only what the user names: who or what is in them, or how something moves. Cuts, timing, language and frame shape stay the original's.
 
-Take the mode without asking only when the user says Adapt or Swap, or states the choice itself: "keep every shot", "the same video with me in it" = Swap; "a new story", "new footage, my own script" = Adapt. A request that only names a product, a character, a link or a template fits both modes: ask before any price: *Keep the original shots and change who or what is in them (Swap), or keep what made it work and tell your own story (Adapt)?* Send `mode` on every `riffkit quote_remake` and `riffkit remake_video` call: left out, the call runs as adapt.
+Take the mode without asking only when the user says Adapt or Swap, or states the choice itself: "keep every shot", "the same video with me in it" = Swap; "a new story", "new footage, my own script" = Adapt. A request that only names a product, a character, a link or a template fits both modes: ask before any price: *Keep the original shots and change only what you name (Swap), or keep what made it work and tell your own story (Adapt)?* Send `mode` on every `riffkit quote_remake` and `riffkit remake_video` call: left out, the call runs as adapt.
 
 **1. Source: the one required input, exactly one.**
 - A template: `riffkit list_templates` (status analyzed; prefer public and most-used ones), and `riffkit get_template` to see what one does. Use only one whose `analysis_prompt_is_latest` is true: any other is refused at the price and at the submit, so offer another, or the original's TikTok link.
@@ -68,12 +68,12 @@ Take the mode without asking only when the user says Adapt or Swap, or states th
 
 **3. Output.**
 - Adapt: *Language* (English by default), *Aspect ratio* (9:16 by default; each extra vertical ratio is its own charged video), *Engine* and *Resolution* (left out: this account's default pair, `default_video_pairs` in `riffkit get_options`; offer only what `video_backends` there doesn't mark `locked` or list in `locked_resolutions`, and never mention plans; 480p is draft quality), and *Background music*, only for a template whose `bgm_status` is `active` or `policy_violation`: the original music by default, or, when it is `active`, Similar BGM (`bgm_mode` = `source_ref`: the video model re-creates the original track as it renders, so its melody and lyrics may carry over; it does not avoid the original's rights).
-- Swap: *Engine* and *Resolution* only, chosen as in Adapt: left out, the account's Swap default pair. The engine that swaps best is `swap_recommended_video_backend`: name it only when it isn't `locked`. Language, aspect ratio and sound are the source's: don't ask. A user who wants another language, different spoken words or a new story wants Adapt.
+- Swap: *Engine* and *Resolution* only, chosen as in Adapt: left out, the account's Swap default pair. The engine that swaps best is `swap_recommended_video_backend`: name it only when it isn't `locked`. Language, aspect ratio and sound are the source's: don't ask. Another language, new spoken words or a new story means Adapt.
 - How to render: in one go by default. Send `delivery` sections only when the user asks to see the start first (the first section now, the rest later on the same script). When `staged_delivery.forced` in `riffkit get_options` is sections, the account is held to the first section: each video is made in sections and only its first can be made, or made again. Say so in the plan; quote that section only.
 
 **4. Creative direction (`content_anchor`), asked last.**
 - Adapt: optional. Offer to draft what should differ from the source (the content_anchor framework); empty is fine.
-- Swap: the field is *What to change* (the setting, an outfit, the on-screen text). A Swap must change at least one thing, so it is required when no character, no product with images and no reference image was picked: ask what should change.
+- Swap: the field is *What to change* (the setting, an outfit, a movement, the on-screen text). For a movement, say what moves, how, where to and where it stops. A Swap must change at least one thing: with no character, product with images or reference image picked, ask what to change.
 - Voices in a Swap: a replaced person gets a new voice only on lines spoken on camera (on Seedance 2.0 the voice stays the original's); narration keeps the original voice unless the text says "the narration also in the new person's voice"; "keep the original audio" keeps every voice.
 
 **5. Price, before the user decides.** Call `riffkit quote_remake` with exactly what you will submit (`mode`, the source, engine and resolution, `n_characters`, in Adapt `n_ratios`, and `delivery`), and again whenever one of them changes; its description says how to read the answer. In sections: the first section's price, and about the whole (`sections_estimate`) unless held to the first section. `locked` true: this account can't submit that pair, so offer one that isn't locked (step 3). When `fits` is false, say the price and the balance and offer one way out: the first of `fitting_templates` (submitted with its own engine and resolution), else the most expensive pair in `alternatives` that still fits. An exact price that doesn't fit is not submitted; an approximate one may be, because the server checks again before anything is charged.
@@ -120,7 +120,7 @@ Every error and how to handle it: references/errors.md.
 
 Beyond the three hard stops:
 - **Settle the mode** before any price: ask unless the user's words name it, and never fall back to adapt on your own
-- A character, a product and the creative direction each have a default: never make the user answer them (a Swap must still change one thing, step 4)
+- A character, a product and the creative direction each have a default: never make the user answer them
 - Never work out a price yourself, or volunteer the balance: prices come from `riffkit quote_remake`, `riffkit quote_create`, `riffkit quote_ratios` and, to continue a video, `staged.prices_shown`, and the balance (`riffkit get_credits`) comes up only when a quote doesn't fit, on a 402, before a retry, or when the user asks
 - Never retry a failed task on your own (a retry can bill again: the user decides), and never save product details the user hasn't confirmed
 - Never call a staff-only endpoint or probe paths not listed here
