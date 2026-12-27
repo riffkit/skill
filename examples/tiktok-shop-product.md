@@ -19,4 +19,4 @@ The source clip is never re-uploaded — the result is your own original.
 
 https://github.com/user-attachments/assets/d476c952-8ae6-404e-9a62-349f476fa89c
 
-Prefer buttons? The same riff runs in the browser at [riffkit.ai](https://riffkit.ai).
+Prefer buttons? The same riff runs in the browser at [riffkit.ai](https://riffkit.ai/?utm_source=skill_repo&utm_medium=github&utm_content=example).

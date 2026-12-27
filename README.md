@@ -6,13 +6,27 @@
 
 **Don't copy. Riff.** Riffkit changes the outfit, place, product or person in your video, and your shots, cuts and timing stay (**Swap**). Or it turns a winning short video into yours: same *formula* — the hook, the pacing, the emotional beats — in new footage of your story, product and character (**Adapt**). Or it makes a video from one written idea (**Create**). It never re-uploads the source clip: what comes out is a new render.
 
-This is the **official Riffkit agent skill**. Add it to your AI assistant (Claude Code, Codex, Cursor, OpenClaw, …) and just say *"put me in a red dress in this video, keep every shot"* or *"riff this TikTok into mine"* — your agent drives the whole pipeline. Or use it in the browser at **[riffkit.ai](https://riffkit.ai)**.
+This is the **official Riffkit agent skill**. Add it to your AI assistant (Claude Code, Codex, Cursor, OpenClaw, …) and just say *"put me in a red dress in this video, keep every shot"* or *"riff this TikTok into mine"* — your agent drives the whole pipeline. Or use it in the browser at **[riffkit.ai](https://riffkit.ai/?utm_source=skill_repo&utm_medium=github&utm_content=intro)**.
+
+## One change, every shot kept
+
+The original on the left, the Swap on the right. All three clips are our own, made with AI. Credits are what each run cost when we tested it.
+
+| Outfit | Place | Product |
+|:---|:---|:---|
+| [![A woman at a desk holding out a pen: in a mustard T-shirt on the left, in a black leather jacket on the right](https://riffkit.ai/showcase/outfit-480p-swap-compare.webp)](https://riffkit.ai/blog/change-outfit-in-video-ai?utm_source=skill_repo&utm_medium=github&utm_content=outfit) | [![The same woman with both hands raised: in a living room on the left, on a beach boardwalk on the right](https://riffkit.ai/showcase/swap-background-compare.webp)](https://riffkit.ai/blog/change-video-background-ai?utm_source=skill_repo&utm_medium=github&utm_content=place) | [![A woman in a car putting on lipstick: a pink tube on the left, a black tube with a red shade on the right](https://riffkit.ai/showcase/swap-product-compare.webp)](https://riffkit.ai/blog/replace-product-in-video-ai?utm_source=skill_repo&utm_medium=github&utm_content=product) |
+| **Asked for:** "Only her clothes change: her mustard-yellow T-shirt becomes a black leather biker jacket…" | **Asked for:** "Change only the background. She now stands on a wooden boardwalk by the sea in late-afternoon sun…" | **Asked for:** nothing typed, just a product picked that has two photos |
+| 7 s, one shot. Seedance 2.0 at 480p, a setting free accounts can use, 480 credits | 8 s, four shots. Seedance 2.5 at 720p, 1,620 credits | 15 s. Seedance 2.5 at 720p, 2,880 credits |
+| **What slipped:** the jacket came out open, not half-zipped. The caption dropped, and we put it back in the subtitle editor | **What slipped:** five small things, including a necklace missing from one shot and a sticker added in another | **What slipped:** the shade drifted near 9 seconds, and one smile became a swatch on her hand |
+| [Full request and test](https://riffkit.ai/blog/change-outfit-in-video-ai?utm_source=skill_repo&utm_medium=github&utm_content=outfit) | [Full request and test](https://riffkit.ai/blog/change-video-background-ai?utm_source=skill_repo&utm_medium=github&utm_content=place) | [Full test](https://riffkit.ai/blog/replace-product-in-video-ai?utm_source=skill_repo&utm_medium=github&utm_content=product) |
+
+More changes tested the same way, from hair and pets to cars and weather: [AI video edit recipes](https://github.com/riffkit/ai-video-edit-recipes).
 
 ## Watch an agent do it
 
 ![One sentence in Claude Code, an ok on the plan, and a finished post-ready riff](assets/demo.gif)
 
-*A real Claude Code session (an Adapt riff) — one sentence, one “ok”, and minutes later a finished video with caption, hashtags, and a strategy recap (the render wait is compressed by one title card). Walkthrough with sound: [riffkit.ai/skill](https://riffkit.ai/skill).*
+*A real Claude Code session (an Adapt riff) — one sentence, one “ok”, and minutes later a finished video with caption, hashtags, and a strategy recap (the render wait is compressed by one title card). Walkthrough with sound: [riffkit.ai/skill](https://riffkit.ai/skill?utm_source=skill_repo&utm_medium=github&utm_content=demo).*
 
 ## Quick start (from your agent)
 
@@ -36,11 +50,9 @@ Your agent handles the rest — **Swap:** your video → what to change → the 
 
 > The `SKILL.md` in this repo is a **readable mirror** — your agent always reads the live, canonical [`https://riffkit.ai/SKILL.md`](https://riffkit.ai/SKILL.md).
 
-## See it in action
+## Adapt: a winning video's formula in new footage
 
-Real Swap results (same shots, a new outfit or background) are written up on the blog: [change the outfit in a video](https://riffkit.ai/blog/change-outfit-in-video-ai) and [change the background of a video](https://riffkit.ai/blog/change-video-background-ai).
-
-Every clip below is an Adapt riff, **made from one winning short video** — the source is never re-uploaded, so each result is a new render.
+Every clip below was **made from one winning short video**. The source is never re-uploaded, so each result is a new render.
 
 **Recreate a proven survival hook**
 
@@ -80,8 +92,8 @@ https://github.com/user-attachments/assets/e2fb65c3-5123-409f-bdce-3f64b4a66f48
 | **Riffkit CLI** — Node 20+ | `npm i -g @riffkit/cli`, then `riffkit login` |
 | **DeepSeek Harness (DSH)** | `dsh plugin add @riffkit/dsh-plugin` |
 | **ChatGPT** — in the ChatGPT plugin directory | [Open Riffkit in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6ac1d83b7c0081918475085dec6634c5), then connect your Riffkit account |
-| **Claude** (claude.ai, desktop, mobile) and other MCP apps | Add the connector `https://mcp.riffkit.ai/mcp` ([steps](https://riffkit.ai/mcp#set-up)) |
-| **Browser** — no agent needed | Upload a clip or paste a TikTok link at [riffkit.ai](https://riffkit.ai) |
+| **Claude** (claude.ai, desktop, mobile) and other MCP apps | Add the connector `https://mcp.riffkit.ai/mcp` ([steps](https://riffkit.ai/mcp?utm_source=skill_repo&utm_medium=github&utm_content=connector#set-up)) |
+| **Browser** — no agent needed | Upload a clip or paste a TikTok link at [riffkit.ai](https://riffkit.ai/?utm_source=skill_repo&utm_medium=github&utm_content=browser) |
 
 DSH also reads a plain `SKILL.md`: `mkdir -p ~/.agents/skills/riffkit && curl -sSL https://riffkit.ai/SKILL.md -o ~/.agents/skills/riffkit/SKILL.md` works without the plugin, and any harness scanning the shared `~/.agents/skills` root picks it up too.
 
@@ -98,7 +110,7 @@ No GPU and no local models: the skill (and the optional CLI) is a thin layer ove
 - **Post-ready** — a link to the finished video, captions burned in and timed to the speech (where the video has speech), a cover frame, and a caption with hashtags.
 - **Ad-ready** — the same video works as UGC-style ad creative for TikTok Ads & Meta Ads.
 - **Any look** — real footage, cartoon, or game-style; the original music, when kept, ducks under the voiceover.
-- **Price first** — your agent quotes the price in credits before it spends any; billed by the second of finished video ([pricing](https://riffkit.ai/pricing)).
+- **Price first** — your agent quotes the price in credits before it spends any; billed by the second of finished video ([pricing](https://riffkit.ai/pricing?utm_source=skill_repo&utm_medium=github&utm_content=pricing)).
 - **Commercial rights** — what you make is yours to post, run as ads, and monetize (the FAQ says what stays with a source's owner).
 
 ## Examples
@@ -116,7 +128,7 @@ Short, real walkthroughs — the prompt you give your agent and what comes back 
 
 **Do I need an account?** Yes — Riffkit is hosted; generating videos needs a Riffkit account, billed in credits by the second of finished video.
 
-**Which agents work?** Any assistant that can run terminal commands or make HTTP calls — Claude Code, Codex, Cursor, OpenClaw, DeepSeek Harness, and more; with Node 20+ it uses the Riffkit CLI. In ChatGPT, open Riffkit from the plugin directory ([link](https://chatgpt.com/plugins/plugin_asdk_app_6ac1d83b7c0081918475085dec6634c5)); Claude and other MCP apps add the hosted connector `https://mcp.riffkit.ai/mcp` ([setup](https://riffkit.ai/mcp#set-up)).
+**Which agents work?** Any assistant that can run terminal commands or make HTTP calls — Claude Code, Codex, Cursor, OpenClaw, DeepSeek Harness, and more; with Node 20+ it uses the Riffkit CLI. In ChatGPT, open Riffkit from the plugin directory ([link](https://chatgpt.com/plugins/plugin_asdk_app_6ac1d83b7c0081918475085dec6634c5)); Claude and other MCP apps add the hosted connector `https://mcp.riffkit.ai/mcp` ([setup](https://riffkit.ai/mcp?utm_source=skill_repo&utm_medium=github&utm_content=connector#set-up)).
 
 **What languages?** Adapt and Create make videos natively in the ten listed above, with native phrasing and fonts. Swap keeps the source video's language unless you ask for another.
 
@@ -136,14 +148,15 @@ People who want to change the outfit, background, person or product in their own
 
 ## Links
 
-- App & sign-up — https://riffkit.ai
-- Pricing — https://riffkit.ai/pricing
-- Blog — https://riffkit.ai/blog
+- App & sign-up — [riffkit.ai](https://riffkit.ai/?utm_source=skill_repo&utm_medium=github&utm_content=links)
+- Pricing — [riffkit.ai/pricing](https://riffkit.ai/pricing?utm_source=skill_repo&utm_medium=github&utm_content=links)
+- Blog — [riffkit.ai/blog](https://riffkit.ai/blog?utm_source=skill_repo&utm_medium=github&utm_content=links)
 - Live skill (source of truth) — https://riffkit.ai/SKILL.md
 - Riffkit CLI — https://github.com/riffkit/cli
 - ChatGPT plugin — https://chatgpt.com/plugins/plugin_asdk_app_6ac1d83b7c0081918475085dec6634c5
-- Chat-assistant setup (Claude, ChatGPT and more) — https://riffkit.ai/mcp#set-up
+- Chat-assistant setup (Claude, ChatGPT and more) — [riffkit.ai/mcp](https://riffkit.ai/mcp?utm_source=skill_repo&utm_medium=github&utm_content=links#set-up)
 - ClawHub listing — https://clawhub.ai/riffkit/skills/riffkit
+- AI video edit recipes — before-and-after tests of single changes, with settings and what slipped: https://github.com/riffkit/ai-video-edit-recipes
 - riffsheet — free, open-source skill that breaks down a short video shot by shot on your own machine: https://github.com/riffkit/riffsheet
 
 ---

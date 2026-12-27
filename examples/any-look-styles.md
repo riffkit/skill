@@ -8,4 +8,4 @@ riff https://www.tiktok.com/@user/video/123 into a game-style video for my produ
 
 https://github.com/user-attachments/assets/b7196db2-311b-48f5-b9c8-8f08a96a2831
 
-Same formula, different container. Run it from your agent or at [riffkit.ai](https://riffkit.ai).
+Same formula, different container. Run it from your agent or at [riffkit.ai](https://riffkit.ai/?utm_source=skill_repo&utm_medium=github&utm_content=example).
